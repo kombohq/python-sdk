@@ -36,6 +36,7 @@ value: Name = "hris_legal_entities"
 - `"ats_users"`
 - `"ats_jobs"`
 - `"ats_job_postings"`
+- `"ats_candidate_pools"`
 - `"ats_candidates"`
 - `"ats_application_stages"`
 - `"ats_applications"`

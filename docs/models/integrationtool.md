@@ -139,6 +139,7 @@ value: IntegrationTool = "workday"
 - `"ukgprowfm"`
 - `"adpdecidium"`
 - `"adplink"`
+- `"rexxhub"`
 - `"payfitcustomer"`
 - `"payfitpartner"`
 - `"payfit"`
@@ -161,6 +162,7 @@ value: IntegrationTool = "workday"
 - `"oraclehcm"`
 - `"officient"`
 - `"sesamehr"`
+- `"shapes"`
 - `"charliehr"`
 - `"abacus"`
 - `"zohopeople"`
@@ -214,6 +216,8 @@ value: IntegrationTool = "workday"
 - `"peoplexd"`
 - `"zellis"`
 - `"veda"`
+- `"sona"`
+- `"daywize"`
 - `"sftp"`
 - `"sftpfetch"`
 - `"360learning"`

@@ -13,7 +13,7 @@ from kombo.types import (
 from kombo.types.basemodel import current_filtered_dump
 import pydantic
 from pydantic import model_serializer
-from typing import Literal, Optional
+from typing import Any, Dict, Literal, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -86,6 +86,43 @@ class PostAtsCandidatesCandidateIDAttachmentsRequestBodyAttachment(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(["content_type", "data_url", "data"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+class PostAtsCandidatesCandidateIDAttachmentsRequestBodyAfasTypedDict(TypedDict):
+    r"""Fields specific to AFAS."""
+
+    fields: NotRequired[Dict[str, Any]]
+    r"""Additional fields that we will pass through to the AFAS `KnSubject` `Fields` object. `StId` is set per connection and cannot be passed here."""
+
+
+class PostAtsCandidatesCandidateIDAttachmentsRequestBodyAfas(BaseModel):
+    r"""Fields specific to AFAS."""
+
+    fields: Annotated[Optional[Dict[str, Any]], pydantic.Field(alias="Fields")] = None
+    r"""Additional fields that we will pass through to the AFAS `KnSubject` `Fields` object. `StId` is set per connection and cannot be passed here."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["Fields"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -235,6 +272,8 @@ class PostAtsCandidatesCandidateIDAttachmentsRequestBodyRemoteFieldsTypedDict(
 ):
     r"""Additional fields that we will pass through to specific ATS systems."""
 
+    afas: NotRequired[PostAtsCandidatesCandidateIDAttachmentsRequestBodyAfasTypedDict]
+    r"""Fields specific to AFAS."""
     greenhouse: NotRequired[
         PostAtsCandidatesCandidateIDAttachmentsRequestBodyGreenhouseTypedDict
     ]
@@ -247,6 +286,9 @@ class PostAtsCandidatesCandidateIDAttachmentsRequestBodyRemoteFieldsTypedDict(
 
 class PostAtsCandidatesCandidateIDAttachmentsRequestBodyRemoteFields(BaseModel):
     r"""Additional fields that we will pass through to specific ATS systems."""
+
+    afas: Optional[PostAtsCandidatesCandidateIDAttachmentsRequestBodyAfas] = None
+    r"""Fields specific to AFAS."""
 
     greenhouse: Optional[
         PostAtsCandidatesCandidateIDAttachmentsRequestBodyGreenhouse
@@ -263,7 +305,7 @@ class PostAtsCandidatesCandidateIDAttachmentsRequestBodyRemoteFields(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["greenhouse", "workable"])
+        optional_fields = set(["afas", "greenhouse", "workable"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -322,6 +364,10 @@ class PostAtsCandidatesCandidateIDAttachmentsRequestBody(BaseModel):
         return m
 
 
+try:
+    PostAtsCandidatesCandidateIDAttachmentsRequestBodyAfas.model_rebuild()
+except NameError:
+    pass
 try:
     PostAtsCandidatesCandidateIDAttachmentsRequestBodyPostHeaders.model_rebuild()
 except NameError:
