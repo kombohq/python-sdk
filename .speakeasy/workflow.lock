@@ -1,9 +1,9 @@
-speakeasyVersion: 1.808.0
+speakeasyVersion: 1.814.3
 sources:
     kombo-prepared-spec:
         sourceNamespace: kombo-api
-        sourceRevisionDigest: sha256:d76da3b46f2c876973442458b46ae62d2f773b657c03e53a69a617e746492ebd
-        sourceBlobDigest: sha256:6a76d404a9f1e71b6016c08d9d4b4483f092e643669ad8eec250332450d0bcfb
+        sourceRevisionDigest: sha256:45d570cd60d4a067e89937255216c7236279b5d06c6830173ee6f261f69b9d4e
+        sourceBlobDigest: sha256:70f07af5f79ca653dbbba8e0c2c1dbda0911192d1ddb8198daf167584cb63400
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     kombo-python:
         source: kombo-prepared-spec
         sourceNamespace: kombo-api
-        sourceRevisionDigest: sha256:d76da3b46f2c876973442458b46ae62d2f773b657c03e53a69a617e746492ebd
-        sourceBlobDigest: sha256:6a76d404a9f1e71b6016c08d9d4b4483f092e643669ad8eec250332450d0bcfb
+        sourceRevisionDigest: sha256:45d570cd60d4a067e89937255216c7236279b5d06c6830173ee6f261f69b9d4e
+        sourceBlobDigest: sha256:70f07af5f79ca653dbbba8e0c2c1dbda0911192d1ddb8198daf167584cb63400
         codeSamplesNamespace: kombo-api-python-code-samples
-        codeSamplesRevisionDigest: sha256:82d1b4ab5d092bfa6e5868cec7d96b385d5f74ea4517a31e2ddcbf9b72571536
+        codeSamplesRevisionDigest: sha256:318065e652552b290ce1e8fe6b21879f43edebd2e972d30d4546281200986eab
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

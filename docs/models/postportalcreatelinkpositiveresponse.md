@@ -1,0 +1,9 @@
+# PostPortalCreateLinkPositiveResponse
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `status`                                                                                                 | *Literal["success"]*                                                                                     | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
+| `data`                                                                                                   | [models.PostPortalCreateLinkPositiveResponseData](../models/postportalcreatelinkpositiveresponsedata.md) | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
