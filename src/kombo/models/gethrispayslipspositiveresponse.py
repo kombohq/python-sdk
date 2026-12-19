@@ -221,7 +221,7 @@ class GetHrisPayslipsPositiveResponseTotals(BaseModel):
         return m
 
 
-class EmployeeTypedDict(TypedDict):
+class GetHrisPayslipsPositiveResponseEmployeeTypedDict(TypedDict):
     r"""The employee that the payslip is for."""
 
     id: str
@@ -242,7 +242,7 @@ class EmployeeTypedDict(TypedDict):
     r"""The employee’s work email address. If the email address is invalid, we will set this to `null`."""
 
 
-class Employee(BaseModel):
+class GetHrisPayslipsPositiveResponseEmployee(BaseModel):
     r"""The employee that the payslip is for."""
 
     id: str
@@ -530,7 +530,7 @@ class GetHrisPayslipsPositiveResponseResultTypedDict(TypedDict):
     https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString
     """
     totals: GetHrisPayslipsPositiveResponseTotalsTypedDict
-    employee: EmployeeTypedDict
+    employee: GetHrisPayslipsPositiveResponseEmployeeTypedDict
     r"""The employee that the payslip is for."""
     pay_run: Nullable[PayRunTypedDict]
     r"""The pay run the payslip was paid out through."""
@@ -560,7 +560,7 @@ class GetHrisPayslipsPositiveResponseResult(BaseModel):
 
     totals: GetHrisPayslipsPositiveResponseTotals
 
-    employee: Employee
+    employee: GetHrisPayslipsPositiveResponseEmployee
     r"""The employee that the payslip is for."""
 
     pay_run: Nullable[PayRun]
