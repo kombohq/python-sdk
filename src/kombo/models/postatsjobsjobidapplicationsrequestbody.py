@@ -990,10 +990,28 @@ class PostAtsJobsJobIDApplicationsRequestBodyLanguageReference(BaseModel):
     wid: Annotated[str, pydantic.Field(alias="WID")]
 
 
+class PostAtsJobsJobIDApplicationsRequestBodyGenderReferenceTypedDict(TypedDict):
+    r"""Gender reference written to Person Biographic and Demographic Information Data."""
+
+    gender_code: str
+    r"""Tenant Gender_Code for the gender, such as Feminin. Not the Kombo gender enum and not the display label."""
+
+
+class PostAtsJobsJobIDApplicationsRequestBodyGenderReference(BaseModel):
+    r"""Gender reference written to Person Biographic and Demographic Information Data."""
+
+    gender_code: Annotated[str, pydantic.Field(alias="Gender_Code")]
+    r"""Tenant Gender_Code for the gender, such as Feminin. Not the Kombo gender enum and not the display label."""
+
+
 class PostAtsJobsJobIDApplicationsRequestBodyGlobalPersonalInformationDataTypedDict(
     TypedDict
 ):
     date_of_birth: NotRequired[str]
+    gender_reference: NotRequired[
+        PostAtsJobsJobIDApplicationsRequestBodyGenderReferenceTypedDict
+    ]
+    r"""Gender reference written to Person Biographic and Demographic Information Data."""
 
 
 class PostAtsJobsJobIDApplicationsRequestBodyGlobalPersonalInformationData(BaseModel):
@@ -1001,12 +1019,18 @@ class PostAtsJobsJobIDApplicationsRequestBodyGlobalPersonalInformationData(BaseM
         None
     )
 
+    gender_reference: Annotated[
+        Optional[PostAtsJobsJobIDApplicationsRequestBodyGenderReference],
+        pydantic.Field(alias="Gender_Reference"),
+    ] = None
+    r"""Gender reference written to Person Biographic and Demographic Information Data."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["Date_of_Birth"])
+        optional_fields = set(["Date_of_Birth", "Gender_Reference"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -1898,6 +1922,8 @@ class PostAtsJobsJobIDApplicationsRequestBodyBullhornTypedDict(TypedDict):
     r"""Fields that we will pass through to Bullhorn's `JobSubmission` object."""
     existing_candidate_remote_id: NotRequired[str]
     r"""The remote ID of the Bullhorn `Candidate` the application should be filed on. When set, we skip Bullhorn's duplicate detection and use exactly this candidate, which lets you pick the right record when several candidates share an email address or phone number. The request fails if the candidate does not exist (or was deleted) in Bullhorn."""
+    candidate_specialty_remote_ids: NotRequired[List[str]]
+    r"""The remote IDs of Bullhorn `Specialty` records to add to the candidate. You can list the available specialties with `GET options/Specialty` through our passthrough API. Only applied when we create a new candidate, not when we file the application on an existing one. Bullhorn silently ignores IDs that do not exist, so make sure they are valid. If Bullhorn returns an error, the application is still created and the response includes a warning."""
 
 
 class PostAtsJobsJobIDApplicationsRequestBodyBullhorn(BaseModel):
@@ -1912,13 +1938,21 @@ class PostAtsJobsJobIDApplicationsRequestBodyBullhorn(BaseModel):
     existing_candidate_remote_id: Optional[str] = None
     r"""The remote ID of the Bullhorn `Candidate` the application should be filed on. When set, we skip Bullhorn's duplicate detection and use exactly this candidate, which lets you pick the right record when several candidates share an email address or phone number. The request fails if the candidate does not exist (or was deleted) in Bullhorn."""
 
+    candidate_specialty_remote_ids: Optional[List[str]] = None
+    r"""The remote IDs of Bullhorn `Specialty` records to add to the candidate. You can list the available specialties with `GET options/Specialty` through our passthrough API. Only applied when we create a new candidate, not when we file the application on an existing one. Bullhorn silently ignores IDs that do not exist, so make sure they are valid. If Bullhorn returns an error, the application is still created and the response includes a warning."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["candidate", "job_submission", "existing_candidate_remote_id"]
+            [
+                "candidate",
+                "job_submission",
+                "existing_candidate_remote_id",
+                "candidate_specialty_remote_ids",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
@@ -2654,76 +2688,18 @@ class PostAtsJobsJobIDApplicationsRequestBodyPinpoint(BaseModel):
         return m
 
 
-PostAtsJobsJobIDApplicationsRequestBodyAktiv = Literal[
-    "Ja",
-    "Nein",
-]
-r"""Whether the candidate is created as active (`Ja`) or inactive (`Nein`) in Coveto. If omitted, Coveto applies its default (active)."""
-
-
-class PostAtsJobsJobIDApplicationsRequestBodyCovetorestCandidateTypedDict(TypedDict):
-    r"""Additional candidate fields that will be passed to the Coveto candidate creation."""
-
-    mandant: NotRequired[float]
-    r"""The mandant field for the candidate in Coveto."""
-    status: NotRequired[int]
-    r"""The numeric status ID to assign to the candidate on creation in Coveto. Refer to your Coveto `/bewerber-status` endpoint for available IDs."""
-    aktiv: NotRequired[PostAtsJobsJobIDApplicationsRequestBodyAktiv]
-    r"""Whether the candidate is created as active (`Ja`) or inactive (`Nein`) in Coveto. If omitted, Coveto applies its default (active)."""
-
-
-class PostAtsJobsJobIDApplicationsRequestBodyCovetorestCandidate(BaseModel):
-    r"""Additional candidate fields that will be passed to the Coveto candidate creation."""
-
-    mandant: Optional[float] = None
-    r"""The mandant field for the candidate in Coveto."""
-
-    status: Optional[int] = None
-    r"""The numeric status ID to assign to the candidate on creation in Coveto. Refer to your Coveto `/bewerber-status` endpoint for available IDs."""
-
-    aktiv: Optional[PostAtsJobsJobIDApplicationsRequestBodyAktiv] = None
-    r"""Whether the candidate is created as active (`Ja`) or inactive (`Nein`) in Coveto. If omitted, Coveto applies its default (active)."""
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(["mandant", "status", "aktiv"])
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
-
-
 class PostAtsJobsJobIDApplicationsRequestBodyCovetorestTypedDict(TypedDict):
     r"""Fields specific to Coveto REST."""
 
-    candidate: NotRequired[
-        PostAtsJobsJobIDApplicationsRequestBodyCovetorestCandidateTypedDict
-    ]
-    r"""Additional candidate fields that will be passed to the Coveto candidate creation."""
+    candidate: NotRequired[Dict[str, Any]]
+    r"""Fields that we will pass through to Coveto's candidate creation (`POST /bewerber`), for example `mandant`, `status` (a numeric ID from your Coveto `/bewerber-status` endpoint), `aktiv` (`Ja` or `Nein`, Coveto defaults to active) or a custom field like `freitextfeld1`. Any field you set here overrides the value Kombo would otherwise send."""
 
 
 class PostAtsJobsJobIDApplicationsRequestBodyCovetorest(BaseModel):
     r"""Fields specific to Coveto REST."""
 
-    candidate: Optional[PostAtsJobsJobIDApplicationsRequestBodyCovetorestCandidate] = (
-        None
-    )
-    r"""Additional candidate fields that will be passed to the Coveto candidate creation."""
+    candidate: Optional[Dict[str, Any]] = None
+    r"""Fields that we will pass through to Coveto's candidate creation (`POST /bewerber`), for example `mandant`, `status` (a numeric ID from your Coveto `/bewerber-status` endpoint), `aktiv` (`Ja` or `Nein`, Coveto defaults to active) or a custom field like `freitextfeld1`. Any field you set here overrides the value Kombo would otherwise send."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -2976,6 +2952,48 @@ class PostAtsJobsJobIDApplicationsRequestBodyIcims(BaseModel):
         return m
 
 
+class PostAtsJobsJobIDApplicationsRequestBodyHeyrecruitTypedDict(TypedDict):
+    r"""Fields specific to Heyrecruit."""
+
+    applicant: NotRequired[Dict[str, Any]]
+    r"""Fields that we will pass through to Heyrecruit's `applicant` object on `POST /applicant-jobs/add`."""
+    analytics: NotRequired[Dict[str, Any]]
+    r"""Fields that we will pass through to Heyrecruit's top-level `analytics` object on `POST /applicant-jobs/add`. `referrer` takes priority over `utm_source`."""
+
+
+class PostAtsJobsJobIDApplicationsRequestBodyHeyrecruit(BaseModel):
+    r"""Fields specific to Heyrecruit."""
+
+    applicant: Optional[Dict[str, Any]] = None
+    r"""Fields that we will pass through to Heyrecruit's `applicant` object on `POST /applicant-jobs/add`."""
+
+    analytics: Optional[Dict[str, Any]] = None
+    r"""Fields that we will pass through to Heyrecruit's top-level `analytics` object on `POST /applicant-jobs/add`. `referrer` takes priority over `utm_source`."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["applicant", "analytics"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
 class PostAtsJobsJobIDApplicationsRequestBodyEmplypeopleTypedDict(TypedDict):
     r"""Fields specific to Emply People."""
 
@@ -2995,6 +3013,43 @@ class PostAtsJobsJobIDApplicationsRequestBodyEmplypeople(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(["form_data"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+class PostAtsJobsJobIDApplicationsRequestBodyJobviteTypedDict(TypedDict):
+    r"""Fields specific to Jobvite."""
+
+    send_email: NotRequired[bool]
+    r"""Sets Jobvite's `sendEmail` flag on the created application. When `true`, Jobvite sends its new-application notifications: the New Candidate Notification to the hiring managers and recruiters on the job, and its own application confirmation email to the candidate. Defaults to `false`, which sends none of them."""
+
+
+class PostAtsJobsJobIDApplicationsRequestBodyJobvite(BaseModel):
+    r"""Fields specific to Jobvite."""
+
+    send_email: Annotated[Optional[bool], pydantic.Field(alias="sendEmail")] = None
+    r"""Sets Jobvite's `sendEmail` flag on the created application. When `true`, Jobvite sends its new-application notifications: the New Candidate Notification to the hiring managers and recruiters on the job, and its own application confirmation email to the candidate. Defaults to `false`, which sends none of them."""
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["sendEmail"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -3081,10 +3136,14 @@ class PostAtsJobsJobIDApplicationsRequestBodyRemoteFieldsTypedDict(TypedDict):
     r"""Fields specific to Recruit CRM."""
     icims: NotRequired[PostAtsJobsJobIDApplicationsRequestBodyIcimsTypedDict]
     r"""Fields specific to iCIMS."""
+    heyrecruit: NotRequired[PostAtsJobsJobIDApplicationsRequestBodyHeyrecruitTypedDict]
+    r"""Fields specific to Heyrecruit."""
     emplypeople: NotRequired[
         PostAtsJobsJobIDApplicationsRequestBodyEmplypeopleTypedDict
     ]
     r"""Fields specific to Emply People."""
+    jobvite: NotRequired[PostAtsJobsJobIDApplicationsRequestBodyJobviteTypedDict]
+    r"""Fields specific to Jobvite."""
 
 
 class PostAtsJobsJobIDApplicationsRequestBodyRemoteFields(BaseModel):
@@ -3177,8 +3236,14 @@ class PostAtsJobsJobIDApplicationsRequestBodyRemoteFields(BaseModel):
     icims: Optional[PostAtsJobsJobIDApplicationsRequestBodyIcims] = None
     r"""Fields specific to iCIMS."""
 
+    heyrecruit: Optional[PostAtsJobsJobIDApplicationsRequestBodyHeyrecruit] = None
+    r"""Fields specific to Heyrecruit."""
+
     emplypeople: Optional[PostAtsJobsJobIDApplicationsRequestBodyEmplypeople] = None
     r"""Fields specific to Emply People."""
+
+    jobvite: Optional[PostAtsJobsJobIDApplicationsRequestBodyJobvite] = None
+    r"""Fields specific to Jobvite."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -3215,7 +3280,9 @@ class PostAtsJobsJobIDApplicationsRequestBodyRemoteFields(BaseModel):
                 "fountain",
                 "recruitcrm",
                 "icims",
+                "heyrecruit",
                 "emplypeople",
+                "jobvite",
             ]
         )
         exclude_none = current_exclude_none()
@@ -3559,6 +3626,10 @@ try:
 except NameError:
     pass
 try:
+    PostAtsJobsJobIDApplicationsRequestBodyGenderReference.model_rebuild()
+except NameError:
+    pass
+try:
     PostAtsJobsJobIDApplicationsRequestBodyGlobalPersonalInformationData.model_rebuild()
 except NameError:
     pass
@@ -3660,5 +3731,9 @@ except NameError:
     pass
 try:
     PostAtsJobsJobIDApplicationsRequestBodyAfas.model_rebuild()
+except NameError:
+    pass
+try:
+    PostAtsJobsJobIDApplicationsRequestBodyJobvite.model_rebuild()
 except NameError:
     pass
