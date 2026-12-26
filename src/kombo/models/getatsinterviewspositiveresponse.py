@@ -16,7 +16,7 @@ from kombo.utils import validate_const
 import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
-from typing import List, Literal
+from typing import Any, Dict, List, Literal
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -403,6 +403,8 @@ class GetAtsInterviewsPositiveResponseResultTypedDict(TypedDict):
     r"""A timestamp retrieved from the remote system, describing when the resource was last updated.
     https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString
     """
+    custom_fields: Nullable[Dict[str, Any]]
+    r"""A key-value store of fields not covered by the schema. [Read more](/custom-fields)"""
     changed_at: datetime
     r"""The timestamp when this specific record was last modified. This field only updates when properties directly on this record change, NOT when related or nested models change. For filtering that considers nested data changes, use the `updated_after` parameter which will return records when either the record itself OR its related models have been updated.
     https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString
@@ -459,6 +461,9 @@ class GetAtsInterviewsPositiveResponseResult(BaseModel):
     https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString
     """
 
+    custom_fields: Nullable[Dict[str, Any]]
+    r"""A key-value store of fields not covered by the schema. [Read more](/custom-fields)"""
+
     changed_at: datetime
     r"""The timestamp when this specific record was last modified. This field only updates when properties directly on this record change, NOT when related or nested models change. For filtering that considers nested data changes, use the `updated_after` parameter which will return records when either the record itself OR its related models have been updated.
     https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString
@@ -495,6 +500,7 @@ class GetAtsInterviewsPositiveResponseResult(BaseModel):
                 "canceled",
                 "remote_created_at",
                 "remote_updated_at",
+                "custom_fields",
                 "remote_deleted_at",
                 "application",
             ]
