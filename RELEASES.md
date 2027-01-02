@@ -319,3 +319,13 @@ Based on:
 - [python v1.4.1] .
 ### Releases
 - [PyPI v1.4.1] https://pypi.org/project/kombo/1.4.1 - .
+
+## 2027-01-02 00:18:20
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.8 (2.973.9) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v1.4.2] .
+### Releases
+- [PyPI v1.4.2] https://pypi.org/project/kombo/1.4.2 - .

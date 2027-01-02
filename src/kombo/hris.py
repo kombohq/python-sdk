@@ -1242,6 +1242,486 @@ class Hris(BaseSDK):
 
         raise errors.SDKDefaultError("Unexpected response received", http_res)
 
+    def get_hris_employees_employee_id_form_rehire(
+        self,
+        *,
+        employee_id: str,
+        staffing_entity_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetHrisEmployeesEmployeeIDFormRehirePositiveResponse:
+        r"""Get rehire form
+
+        Get the form for rehiring a former employee. Display the returned fields in your app, then submit the values to [Rehire employee](/hris/v1/post-employees-employee-id-form-rehire).
+
+        See [Rehire Employee](/hris/features/rehire-employee) for the workflow.
+
+        ### Example Form
+        ```json
+        {
+        \"properties\": {
+        \"startDate\": {
+        \"type\": \"date\",
+        \"label\": \"Start Date\",
+        \"required\": true,
+        \"description\": \"The first day of the new job\",
+        \"unified_key\": \"start_date\"
+        },
+        \"jobTitle\": {
+        \"type\": \"text\",
+        \"label\": \"Job Title\",
+        \"required\": false,
+        \"description\": \"The job title of the new job\",
+        \"unified_key\": \"job_title\",
+        \"min_length\": null,
+        \"max_length\": null,
+        \"reg_exp\": null
+        }
+        }
+        }
+        ```
+
+        :param employee_id: The Kombo ID or the HRIS ID of the employee.
+        :param staffing_entity_id: The Kombo ID of the position or requisition to rehire into. If provided, use the same ID for GET and POST. See [staffing entities](/hris/implementation-guide/staffing-entities-in-create-employee).
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetHrisEmployeesEmployeeIDFormRehireRequest(
+            employee_id=employee_id,
+            staffing_entity_id=staffing_entity_id,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/hris/employees/{employee_id}/form/rehire",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            _globals=models.GetHrisEmployeesEmployeeIDFormRehireGlobals(
+                integration_id=self.sdk_configuration.globals.integration_id,
+            ),
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="GetHrisEmployeesEmployeeIdFormRehire",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Unified HRIS API"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: not utils.match_status_codes(["200"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.GetHrisEmployeesEmployeeIDFormRehirePositiveResponse, http_res
+            )
+        if utils.match_response(http_res, "default", "application/json"):
+            response_data = unmarshal_json_response(errors.KomboHrisErrorData, http_res)
+            raise errors.KomboHrisError(response_data, http_res)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def get_hris_employees_employee_id_form_rehire_async(
+        self,
+        *,
+        employee_id: str,
+        staffing_entity_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetHrisEmployeesEmployeeIDFormRehirePositiveResponse:
+        r"""Get rehire form
+
+        Get the form for rehiring a former employee. Display the returned fields in your app, then submit the values to [Rehire employee](/hris/v1/post-employees-employee-id-form-rehire).
+
+        See [Rehire Employee](/hris/features/rehire-employee) for the workflow.
+
+        ### Example Form
+        ```json
+        {
+        \"properties\": {
+        \"startDate\": {
+        \"type\": \"date\",
+        \"label\": \"Start Date\",
+        \"required\": true,
+        \"description\": \"The first day of the new job\",
+        \"unified_key\": \"start_date\"
+        },
+        \"jobTitle\": {
+        \"type\": \"text\",
+        \"label\": \"Job Title\",
+        \"required\": false,
+        \"description\": \"The job title of the new job\",
+        \"unified_key\": \"job_title\",
+        \"min_length\": null,
+        \"max_length\": null,
+        \"reg_exp\": null
+        }
+        }
+        }
+        ```
+
+        :param employee_id: The Kombo ID or the HRIS ID of the employee.
+        :param staffing_entity_id: The Kombo ID of the position or requisition to rehire into. If provided, use the same ID for GET and POST. See [staffing entities](/hris/implementation-guide/staffing-entities-in-create-employee).
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetHrisEmployeesEmployeeIDFormRehireRequest(
+            employee_id=employee_id,
+            staffing_entity_id=staffing_entity_id,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/hris/employees/{employee_id}/form/rehire",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            _globals=models.GetHrisEmployeesEmployeeIDFormRehireGlobals(
+                integration_id=self.sdk_configuration.globals.integration_id,
+            ),
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="GetHrisEmployeesEmployeeIdFormRehire",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Unified HRIS API"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: not utils.match_status_codes(["200"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.GetHrisEmployeesEmployeeIDFormRehirePositiveResponse, http_res
+            )
+        if utils.match_response(http_res, "default", "application/json"):
+            response_data = unmarshal_json_response(errors.KomboHrisErrorData, http_res)
+            raise errors.KomboHrisError(response_data, http_res)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def post_hris_employees_employee_id_form_rehire(
+        self,
+        *,
+        employee_id: str,
+        properties: Union[
+            Mapping[str, models.Schema4], Mapping[str, models.Schema4TypedDict]
+        ],
+        staffing_entity_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PostHrisEmployeesEmployeeIDFormRehirePositiveResponse:
+        r"""Rehire employee
+
+        Rehire a former employee using values from the rehire form.
+
+        <Note>
+        This endpoint requires the permission **Create and manage employees** to be enabled in [your scope config](/scopes).
+        </Note>
+
+        ### Example Request Body
+
+        ```json
+        {
+        \"staffing_entity_id\": \"4wPdBNLfMYBeXjNiQ5zKbStR\",
+        \"properties\": {
+        \"startDate\": \"2026-11-01\",
+        \"jobTitle\": \"Lifeguard\"
+        }
+        }
+        ```
+
+        :param employee_id: The Kombo ID or the HRIS ID of the employee.
+        :param properties: Use the field keys returned by GET and include all required fields.
+        :param staffing_entity_id: The Kombo ID of the position or requisition to rehire into. If provided, use the same ID for GET and POST.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PostHrisEmployeesEmployeeIDFormRehireRequest(
+            employee_id=employee_id,
+            body=models.PostHrisEmployeesEmployeeIDFormRehireRequestBody(
+                staffing_entity_id=staffing_entity_id,
+                properties=utils.unmarshal(properties, Dict[str, models.Schema4]),
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/hris/employees/{employee_id}/form/rehire",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            _globals=models.PostHrisEmployeesEmployeeIDFormRehireGlobals(
+                integration_id=self.sdk_configuration.globals.integration_id,
+            ),
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models.PostHrisEmployeesEmployeeIDFormRehireRequestBody,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="PostHrisEmployeesEmployeeIdFormRehire",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Unified HRIS API"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: not utils.match_status_codes(["200"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.PostHrisEmployeesEmployeeIDFormRehirePositiveResponse, http_res
+            )
+        if utils.match_response(http_res, "default", "application/json"):
+            response_data = unmarshal_json_response(errors.KomboHrisErrorData, http_res)
+            raise errors.KomboHrisError(response_data, http_res)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def post_hris_employees_employee_id_form_rehire_async(
+        self,
+        *,
+        employee_id: str,
+        properties: Union[
+            Mapping[str, models.Schema4], Mapping[str, models.Schema4TypedDict]
+        ],
+        staffing_entity_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.PostHrisEmployeesEmployeeIDFormRehirePositiveResponse:
+        r"""Rehire employee
+
+        Rehire a former employee using values from the rehire form.
+
+        <Note>
+        This endpoint requires the permission **Create and manage employees** to be enabled in [your scope config](/scopes).
+        </Note>
+
+        ### Example Request Body
+
+        ```json
+        {
+        \"staffing_entity_id\": \"4wPdBNLfMYBeXjNiQ5zKbStR\",
+        \"properties\": {
+        \"startDate\": \"2026-11-01\",
+        \"jobTitle\": \"Lifeguard\"
+        }
+        }
+        ```
+
+        :param employee_id: The Kombo ID or the HRIS ID of the employee.
+        :param properties: Use the field keys returned by GET and include all required fields.
+        :param staffing_entity_id: The Kombo ID of the position or requisition to rehire into. If provided, use the same ID for GET and POST.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if timeout_ms is None:
+            timeout_ms = 300000
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.PostHrisEmployeesEmployeeIDFormRehireRequest(
+            employee_id=employee_id,
+            body=models.PostHrisEmployeesEmployeeIDFormRehireRequestBody(
+                staffing_entity_id=staffing_entity_id,
+                properties=utils.unmarshal(properties, Dict[str, models.Schema4]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/hris/employees/{employee_id}/form/rehire",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            _globals=models.PostHrisEmployeesEmployeeIDFormRehireGlobals(
+                integration_id=self.sdk_configuration.globals.integration_id,
+            ),
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models.PostHrisEmployeesEmployeeIDFormRehireRequestBody,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="PostHrisEmployeesEmployeeIdFormRehire",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Unified HRIS API"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: not utils.match_status_codes(["200"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.PostHrisEmployeesEmployeeIDFormRehirePositiveResponse, http_res
+            )
+        if utils.match_response(http_res, "default", "application/json"):
+            response_data = unmarshal_json_response(errors.KomboHrisErrorData, http_res)
+            raise errors.KomboHrisError(response_data, http_res)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
     def get_employee_document_categories(
         self,
         *,
@@ -2116,6 +2596,331 @@ class Hris(BaseSDK):
             return models.GetHrisEmploymentsResponse(
                 result=unmarshal_json_response(
                     models.GetHrisEmploymentsPositiveResponse, http_res
+                ),
+                next=next_func,
+            )
+        if utils.match_response(http_res, "default", "application/json"):
+            response_data = unmarshal_json_response(errors.KomboHrisErrorData, http_res)
+            raise errors.KomboHrisError(response_data, http_res)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def get_payroll_assignments(
+        self,
+        *,
+        cursor: Optional[str] = None,
+        page_size: Optional[int] = 100,
+        updated_after: Optional[datetime] = None,
+        include_deleted: Optional[bool] = False,
+        ignore_unsupported_filters: Optional[bool] = False,
+        ids: Optional[Iterable[str]] = None,
+        remote_ids: Optional[Iterable[str]] = None,
+        employee_ids: Optional[Iterable[str]] = None,
+        legal_entity_ids: Optional[Iterable[str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> Optional[models.GetHrisPayrollAssignmentsResponse]:
+        r"""Payroll Assignments
+
+        Retrieve all payroll assignments (contracts) from the payroll system.
+
+        Each record is one contract an employee is paid for separately by a legal entity. Each contract is its own record, whether it runs in parallel or follows another, at the same or another legal entity. Some systems start a new contract for a salary or job change, which then gets a new record and ID. Use the `id` as the `payroll_assignment_id` when you write deductions. Filter by `employee_ids` or `legal_entity_ids` to narrow the results.
+
+        This is a different model from [Get employments](/hris/v1/get-employments): the IDs don’t match and can’t be used in place of each other.
+
+        Top level filters use AND, while individual filters use OR if they accept multiple arguments. That means filters will be resolved like this: `(id IN ids) AND (remote_id IN remote_ids)`
+
+        :param cursor: An optional cursor string used for pagination. This can be retrieved from the `next` property of the previous page response.
+        :param page_size: The number of results to return per page. Maximum is 250.
+        :param updated_after: Filter the entries based on the modification date in format `YYYY-MM-DDTHH:mm:ss.sssZ`. Returns records where either the record itself **OR** its nested data has been updated since this timestamp, even if the record's own `changed_at` field remains unchanged.
+
+            If you want to track entry deletion, also set the `include_deleted=true` query parameter, because otherwise, deleted entries will be hidden.
+
+            For more details, see [Understanding changed_at vs updated_after Behavior](https://docs.kombo.dev/ats/getting-started/fetching-data#understanding-changed_at-vs-updated_after-behavior).
+
+            For this endpoint, `updated_after` matches when the returned record changed, or when related data changed as described below.
+
+            | Path | Added/Removed | Linked Record |
+            | --- | --- | --- |
+            | `employee` | ✗ No | ✗ No |
+
+            _**Added/Removed**: Whether adding or removing entries from this list triggers an update (n/a for single records). **Linked Record**: Whether changes to the linked record itself trigger an update._
+        :param include_deleted: By default, deleted entries are not returned. Use the `include_deleted` query param to include deleted entries too.
+        :param ignore_unsupported_filters: When set to `true`, filters targeting fields not supported by this integration will be ignored instead of filtering out all results.
+        :param ids: Filter by a comma-separated list of IDs such as `222k7eCGyUdgt2JWZDNnkDs3,B5DVmypWENfU6eMe6gYDyJG3`.
+        :param remote_ids: Filter by a comma-separated list of remote IDs.
+        :param employee_ids: Filter by a comma-separated list of employee IDs.
+        :param legal_entity_ids: Filter by a comma-separated list of legal entity IDs.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetHrisPayrollAssignmentsRequest(
+            cursor=cursor,
+            page_size=page_size,
+            updated_after=updated_after,
+            include_deleted=include_deleted,
+            ignore_unsupported_filters=ignore_unsupported_filters,
+            ids=utils.unmarshal(ids, Optional[List[str]]),
+            remote_ids=utils.unmarshal(remote_ids, Optional[List[str]]),
+            employee_ids=utils.unmarshal(employee_ids, Optional[List[str]]),
+            legal_entity_ids=utils.unmarshal(legal_entity_ids, Optional[List[str]]),
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/hris/payroll-assignments",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            _globals=models.GetHrisPayrollAssignmentsGlobals(
+                integration_id=self.sdk_configuration.globals.integration_id,
+            ),
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="GetHrisPayrollAssignments",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Unified HRIS API"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: not utils.match_status_codes(["200"], c),
+            retry_config=retry_config,
+        )
+
+        def next_func() -> Optional[models.GetHrisPayrollAssignmentsResponse]:
+            body = utils.unmarshal_json(http_res.text, Union[Dict[Any, Any], List[Any]])
+
+            next_cursor = JSONPath("$.data.next").parse(body)
+
+            if len(next_cursor) == 0:
+                return None
+
+            next_cursor = next_cursor[0]
+            if next_cursor is None or str(next_cursor).strip() == "":
+                return None
+
+            return self.get_payroll_assignments(
+                cursor=next_cursor,
+                page_size=page_size,
+                updated_after=updated_after,
+                include_deleted=include_deleted,
+                ignore_unsupported_filters=ignore_unsupported_filters,
+                ids=ids,
+                remote_ids=remote_ids,
+                employee_ids=employee_ids,
+                legal_entity_ids=legal_entity_ids,
+                retries=retries,
+                server_url=server_url,
+                timeout_ms=timeout_ms,
+                http_headers=http_headers,
+            )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return models.GetHrisPayrollAssignmentsResponse(
+                result=unmarshal_json_response(
+                    models.GetHrisPayrollAssignmentsPositiveResponse, http_res
+                ),
+                next=next_func,
+            )
+        if utils.match_response(http_res, "default", "application/json"):
+            response_data = unmarshal_json_response(errors.KomboHrisErrorData, http_res)
+            raise errors.KomboHrisError(response_data, http_res)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def get_payroll_assignments_async(
+        self,
+        *,
+        cursor: Optional[str] = None,
+        page_size: Optional[int] = 100,
+        updated_after: Optional[datetime] = None,
+        include_deleted: Optional[bool] = False,
+        ignore_unsupported_filters: Optional[bool] = False,
+        ids: Optional[Iterable[str]] = None,
+        remote_ids: Optional[Iterable[str]] = None,
+        employee_ids: Optional[Iterable[str]] = None,
+        legal_entity_ids: Optional[Iterable[str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> Optional[models.GetHrisPayrollAssignmentsResponse]:
+        r"""Payroll Assignments
+
+        Retrieve all payroll assignments (contracts) from the payroll system.
+
+        Each record is one contract an employee is paid for separately by a legal entity. Each contract is its own record, whether it runs in parallel or follows another, at the same or another legal entity. Some systems start a new contract for a salary or job change, which then gets a new record and ID. Use the `id` as the `payroll_assignment_id` when you write deductions. Filter by `employee_ids` or `legal_entity_ids` to narrow the results.
+
+        This is a different model from [Get employments](/hris/v1/get-employments): the IDs don’t match and can’t be used in place of each other.
+
+        Top level filters use AND, while individual filters use OR if they accept multiple arguments. That means filters will be resolved like this: `(id IN ids) AND (remote_id IN remote_ids)`
+
+        :param cursor: An optional cursor string used for pagination. This can be retrieved from the `next` property of the previous page response.
+        :param page_size: The number of results to return per page. Maximum is 250.
+        :param updated_after: Filter the entries based on the modification date in format `YYYY-MM-DDTHH:mm:ss.sssZ`. Returns records where either the record itself **OR** its nested data has been updated since this timestamp, even if the record's own `changed_at` field remains unchanged.
+
+            If you want to track entry deletion, also set the `include_deleted=true` query parameter, because otherwise, deleted entries will be hidden.
+
+            For more details, see [Understanding changed_at vs updated_after Behavior](https://docs.kombo.dev/ats/getting-started/fetching-data#understanding-changed_at-vs-updated_after-behavior).
+
+            For this endpoint, `updated_after` matches when the returned record changed, or when related data changed as described below.
+
+            | Path | Added/Removed | Linked Record |
+            | --- | --- | --- |
+            | `employee` | ✗ No | ✗ No |
+
+            _**Added/Removed**: Whether adding or removing entries from this list triggers an update (n/a for single records). **Linked Record**: Whether changes to the linked record itself trigger an update._
+        :param include_deleted: By default, deleted entries are not returned. Use the `include_deleted` query param to include deleted entries too.
+        :param ignore_unsupported_filters: When set to `true`, filters targeting fields not supported by this integration will be ignored instead of filtering out all results.
+        :param ids: Filter by a comma-separated list of IDs such as `222k7eCGyUdgt2JWZDNnkDs3,B5DVmypWENfU6eMe6gYDyJG3`.
+        :param remote_ids: Filter by a comma-separated list of remote IDs.
+        :param employee_ids: Filter by a comma-separated list of employee IDs.
+        :param legal_entity_ids: Filter by a comma-separated list of legal entity IDs.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetHrisPayrollAssignmentsRequest(
+            cursor=cursor,
+            page_size=page_size,
+            updated_after=updated_after,
+            include_deleted=include_deleted,
+            ignore_unsupported_filters=ignore_unsupported_filters,
+            ids=utils.unmarshal(ids, Optional[List[str]]),
+            remote_ids=utils.unmarshal(remote_ids, Optional[List[str]]),
+            employee_ids=utils.unmarshal(employee_ids, Optional[List[str]]),
+            legal_entity_ids=utils.unmarshal(legal_entity_ids, Optional[List[str]]),
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/hris/payroll-assignments",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            _globals=models.GetHrisPayrollAssignmentsGlobals(
+                integration_id=self.sdk_configuration.globals.integration_id,
+            ),
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="GetHrisPayrollAssignments",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Unified HRIS API"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: not utils.match_status_codes(["200"], c),
+            retry_config=retry_config,
+        )
+
+        def next_func() -> (
+            Awaitable[Optional[models.GetHrisPayrollAssignmentsResponse]]
+        ):
+            body = utils.unmarshal_json(http_res.text, Union[Dict[Any, Any], List[Any]])
+
+            async def empty_result():
+                return None
+
+            next_cursor = JSONPath("$.data.next").parse(body)
+
+            if len(next_cursor) == 0:
+                return empty_result()
+
+            next_cursor = next_cursor[0]
+            if next_cursor is None or str(next_cursor).strip() == "":
+                return empty_result()
+
+            return self.get_payroll_assignments_async(
+                cursor=next_cursor,
+                page_size=page_size,
+                updated_after=updated_after,
+                include_deleted=include_deleted,
+                ignore_unsupported_filters=ignore_unsupported_filters,
+                ids=ids,
+                remote_ids=remote_ids,
+                employee_ids=employee_ids,
+                legal_entity_ids=legal_entity_ids,
+                retries=retries,
+                server_url=server_url,
+                timeout_ms=timeout_ms,
+                http_headers=http_headers,
+            )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return models.GetHrisPayrollAssignmentsResponse(
+                result=unmarshal_json_response(
+                    models.GetHrisPayrollAssignmentsPositiveResponse, http_res
                 ),
                 next=next_func,
             )
