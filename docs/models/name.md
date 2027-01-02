@@ -29,6 +29,7 @@ value: Name = "hris_legal_entities"
 - `"hris_skills"`
 - `"hris_skill_rating_providers"`
 - `"hris_employee_skill_proficiency_ratings"`
+- `"hris_payroll_assignments"`
 - `"hris_pay_runs"`
 - `"hris_payslips"`
 - `"hris_salary_types"`
@@ -36,6 +37,7 @@ value: Name = "hris_legal_entities"
 - `"ats_users"`
 - `"ats_jobs"`
 - `"ats_job_postings"`
+- `"ats_candidate_pools"`
 - `"ats_candidates"`
 - `"ats_application_stages"`
 - `"ats_applications"`
